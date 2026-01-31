@@ -1,0 +1,33 @@
+# Automated checks that run before every commit
+repos:
+  - repo: local
+    hooks:
+      # Run Ruff linter and auto-fix issues
+      - id: ruff-check
+        name: 🔧 Ruff Linter
+        entry: ruff check --fix
+        language: system
+        types: [python]
+
+      # Run Ruff formatter
+      - id: ruff-format
+        name: ✨ Ruff Formatter
+        entry: ruff format
+        language: system
+        types: [python]
+
+      # Run ty type checker
+      - id: ty-check
+        name: 👻 Type Checker (ty)
+        entry: ty check
+        language: system
+        types: [python]
+        pass_filenames: false
+
+      # Run pytest
+      - id: pytest
+        name: 🧪 Run Tests (pytest)
+        entry: pytest
+        language: system
+        pass_filenames: false
+        always_run: true
